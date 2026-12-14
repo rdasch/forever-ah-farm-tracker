@@ -2,7 +2,7 @@ name: Collect auction house
 
 on:
   schedule:
-    - cron: "7 * * * *"     # Blizzard publishes about hourly; two checks an hour catch each snapshot
+    - cron: "5 * * * *"     # Blizzard publishes about hourly; two checks an hour catch each snapshot
     - cron: "37 * * * *"
   workflow_dispatch:
   push:
