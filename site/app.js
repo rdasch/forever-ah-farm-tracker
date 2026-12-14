@@ -52,19 +52,20 @@ function passes(it) {
 // ---------- tables
 const COLS = {
   name: { h: 'Item', v: it => it.name, f: it => whLink(it) + (state.sources[it.id] ? '<span class="tag">farm</span>' : '') },
-  price: { h: 'Price', v: it => it.mkt, f: it => `<span class="g">${money(it.mkt)}</span>` },
+  price: { h: 'AH price', v: it => it.mkt, f: it => `<span class="g">${money(it.mkt)}</span>` },
   ch: { h: 'Change', v: it => m(it).ch, f: it => `<span class="${cls(m(it).ch)}">${fpct(m(it).ch)}</span>` },
   ch24: { h: '24h', v: it => it.ch24, f: it => `<span class="${cls(it.ch24)}">${fpct(it.ch24)}</span>` },
   ch7: { h: '7d', v: it => it.ch7, f: it => `<span class="${cls(it.ch7)}">${fpct(it.ch7)}</span>` },
   listings: { h: 'Listed', v: it => it.listings, f: it => fnum(it.listings), sm: true },
-  perDay: { h: 'Sold/day', v: it => m(it).perDay, f: it => fnum(m(it).perDay, m(it).perDay < 10 ? 1 : 0) },
-  sold: { h: 'Sold', v: it => m(it).sold, f: it => fnum(m(it).sold, 0) },
-  gold: { h: 'Gold moved', v: it => m(it).gold, f: it => `<span class="g">${goldShort(m(it).gold)}</span>` },
+  perDay: { h: () => (useEstimates() ? 'Sold/day' : 'Region sold/day'), v: it => m(it).perDay, f: it => fnum(m(it).perDay, m(it).perDay < 10 ? 1 : 0) },
+  avgSale: { h: 'Avg sale', v: it => it.tsm_sale, f: it => money(it.tsm_sale), sm: true },
+  sold: { h: () => (useEstimates() ? 'Sold' : 'Region sold'), v: it => m(it).sold, f: it => fnum(m(it).sold, 0) },
+  gold: { h: () => (useEstimates() ? 'Gold moved' : (state.win === 24 ? 'Region gold/day' : 'Region gold/7d')), v: it => m(it).gold, f: it => `<span class="g">${goldShort(m(it).gold)}</span>` },
   rate: { h: 'Sale rate', v: it => m(it).rate, f: it => (m(it).rate == null ? '–' : m(it).rate.toFixed(0) + '%') },
 };
 function table(rows, cols, opts = {}) {
   if (!rows.length) return `<p class="muted">${opts.empty || 'Nothing matches the filters yet.'}</p>`;
-  const head = cols.map(c => `<th class="${opts.sortable ? 'sortable' : ''}${state.sortKey === c && opts.sortable ? ' sorted' : ''}${COLS[c].sm ? ' hide-sm' : ''}" data-k="${c}">${COLS[c].h}${opts.sortable && state.sortKey === c ? (state.sortDir < 0 ? ' ▾' : ' ▴') : ''}</th>`).join('');
+  const head = cols.map(c => `<th class="${opts.sortable ? 'sortable' : ''}${state.sortKey === c && opts.sortable ? ' sorted' : ''}${COLS[c].sm ? ' hide-sm' : ''}" data-k="${c}">${typeof COLS[c].h === 'function' ? COLS[c].h() : COLS[c].h}${opts.sortable && state.sortKey === c ? (state.sortDir < 0 ? ' ▾' : ' ▴') : ''}</th>`).join('');
   const body = rows.map(it => `<tr class="row" data-id="${it.id}">` + cols.map(c => `<td class="${c === 'name' ? 'name' : ''}${COLS[c].sm ? ' hide-sm' : ''}">${COLS[c].f(it)}</td>`).join('') + '</tr>').join('');
   return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
 }
@@ -80,13 +81,14 @@ function renderTables() {
   const minGold = parseFloat($('#minGold').value || 0) * 10000;
   const days = state.win === 24 ? 1 : 7;
   const priced = pool.filter(it => it.mkt && (it.listings || 0) >= 2 && ((m(it).gold || 0) / days) >= minGold);
-  const salesTag = est ? '' : '<span class="tag tsm">TSM region</span>';
+  const salesTag = est ? '' : '<div class="muted" style="margin:-4px 0 6px"><span class="tag tsm" style="margin-left:0">TSM region</span> Sales are for all US Forever auction houses combined, valued at TSM\'s region average sale price. Switches to your AH\'s own estimates after a few hours of hourly snapshots.</div>';
   const noCh = state.win === 24 && state.meta.hours_collected < 20
     ? { empty: '24-hour changes appear after about a day of hourly snapshots. Switch to 7 days to compare against the TSM snapshots from Dec 8–13.' } : {};
   $('#gainers .tbl').innerHTML = table(topN(priced.filter(it => m(it).ch > 0), 'ch', -1), ['name', 'price', 'ch', 'perDay'], noCh);
   $('#losers .tbl').innerHTML = table(topN(priced.filter(it => m(it).ch < 0), 'ch', 1), ['name', 'price', 'ch', 'perDay'], noCh);
-  $('#volume .tbl').innerHTML = salesTag + table(topN(pool, 'sold', -1), ['name', 'price', 'sold', 'perDay', 'rate']);
-  $('#gold .tbl').innerHTML = salesTag + table(topN(pool, 'gold', -1), ['name', 'price', 'gold', 'perDay']);
+  const sale = est ? [] : ['avgSale'];
+  $('#volume .tbl').innerHTML = salesTag + table(topN(pool, 'sold', -1), ['name', 'price', ...sale, 'sold', 'rate']);
+  $('#gold .tbl').innerHTML = salesTag + table(topN(pool, 'gold', -1), ['name', 'price', ...sale, 'perDay', 'gold']);
   $('#rate .tbl').innerHTML = table(topN(pool.filter(it => (m(it).perDay || 0) >= Math.max(1, parseFloat($('#minSold').value || 0))), 'rate', -1), ['name', 'price', 'rate', 'perDay']);
   // skip troll listings: current price far above what the item actually sells for (TSM average sale)
   const sane = it => !it.tsm_sale || it.mkt <= it.tsm_sale * 4;
