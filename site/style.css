@@ -62,3 +62,5 @@ td.name { max-width: 230px; overflow: hidden; text-overflow: ellipsis; }
   td.name { max-width: 150px; }
   .hide-sm { display: none; }
 }
+
+.tbl { overflow-x: auto; }

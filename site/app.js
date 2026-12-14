@@ -76,7 +76,10 @@ function renderTables() {
   const wlabel = state.win === 24 ? '(24h)' : '(7d)';
   document.querySelectorAll('.w').forEach(e => (e.textContent = wlabel));
   const pool = state.items.filter(passes);
-  const priced = pool.filter(it => it.mkt && (it.listings || 0) >= 2);
+  // movers must trade real gold (default 5g/day) so vendor junk relisted at silly prices doesn't dominate
+  const minGold = parseFloat($('#minGold').value || 0) * 10000;
+  const days = state.win === 24 ? 1 : 7;
+  const priced = pool.filter(it => it.mkt && (it.listings || 0) >= 2 && ((m(it).gold || 0) / days) >= minGold);
   const salesTag = est ? '' : '<span class="tag tsm">TSM region</span>';
   const noCh = state.win === 24 && state.meta.hours_collected < 20
     ? { empty: '24-hour changes appear after about a day of hourly snapshots. Switch to 7 days to compare against the TSM snapshots from Dec 8–13.' } : {};
@@ -225,7 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#window').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
     renderTables(); renderSearch();
   });
-  ['#minPrice', '#minSold', '#cat'].forEach(s => $(s).addEventListener('input', () => { state.page = 0; renderTables(); renderSearch(); }));
+  ['#minPrice', '#minSold', '#minGold', '#cat'].forEach(s => $(s).addEventListener('input', () => { state.page = 0; renderTables(); renderSearch(); }));
   $('#search').addEventListener('input', renderSearch);
   document.body.addEventListener('click', e => {
     const th = e.target.closest('th.sortable');
