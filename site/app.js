@@ -88,7 +88,9 @@ function renderTables() {
   $('#volume .tbl').innerHTML = salesTag + table(topN(pool, 'sold', -1), ['name', 'price', 'sold', 'perDay', 'rate']);
   $('#gold .tbl').innerHTML = salesTag + table(topN(pool, 'gold', -1), ['name', 'price', 'gold', 'perDay']);
   $('#rate .tbl').innerHTML = table(topN(pool.filter(it => (m(it).perDay || 0) >= Math.max(1, parseFloat($('#minSold').value || 0))), 'rate', -1), ['name', 'price', 'rate', 'perDay']);
-  $('#pricey .tbl').innerHTML = salesTag + table(topN(pool.filter(it => (it.mkt || 0) >= 50000 && (m(it).perDay || 0) >= 0.3), 'price', -1), ['name', 'price', 'perDay', 'gold']);
+  // skip troll listings: current price far above what the item actually sells for (TSM average sale)
+  const sane = it => !it.tsm_sale || it.mkt <= it.tsm_sale * 4;
+  $('#pricey .tbl').innerHTML = salesTag + table(topN(pool.filter(it => (it.mkt || 0) >= 50000 && (m(it).perDay || 0) >= 0.3 && sane(it)), 'price', -1), ['name', 'price', 'perDay', 'gold']);
   const farm = pool.filter(it => state.sources[it.id] && it.mkt);
   $('#farmable .tbl').innerHTML = table(topN(farm, 'gold', -1), ['name', 'price', 'ch24', 'ch7', 'perDay', 'gold']);
   renderAll();
