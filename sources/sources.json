@@ -1,0 +1,1022 @@
+{
+ "updated": "2026-12-13",
+ "note": "Curated from Wowhead (Forever and Classic drop counts) and guides. 'kills' is the sample size behind the chance.",
+ "items": {
+  "7080": [
+   {
+    "mob": "Princess Tempestria",
+    "zone": "Winterspring",
+    "level": "60",
+    "type": "rare elite",
+    "chance": 79.1,
+    "kills": 163,
+    "data": "Wowhead Forever",
+    "solo": "yes",
+    "note": "Rare spawn; also Stormshroud Gloves pattern"
+   },
+   {
+    "mob": "Toxic Horror",
+    "zone": "Felwood",
+    "level": "53-54",
+    "type": "normal",
+    "chance": 14.9,
+    "kills": 167502,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Hydrospawn",
+    "zone": "Dire Maul East",
+    "level": "57",
+    "type": "dungeon boss",
+    "chance": 14,
+    "kills": null,
+    "data": "Guide (unverified)",
+    "solo": "yes",
+    "note": "Shadow Priest solo route"
+   },
+   {
+    "mob": "Blighted Horror",
+    "zone": "Eastern Plaguelands",
+    "level": "56-57",
+    "type": "normal",
+    "chance": 13.2,
+    "kills": 23264,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Plague Monstrosity",
+    "zone": "Eastern Plaguelands",
+    "level": "57-58",
+    "type": "normal",
+    "chance": 10.7,
+    "kills": 23229,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Frost / Ice / Rime Elementals",
+    "zone": "The Barrow Deeps",
+    "level": "raid",
+    "type": "raid trash",
+    "chance": 65,
+    "kills": 3981,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   },
+   {
+    "mob": "Lord Skwol",
+    "zone": "Silithus",
+    "level": "summoned",
+    "type": "summoned boss",
+    "chance": 80.6,
+    "kills": 1010,
+    "data": "Wowhead Forever",
+    "solo": "group",
+    "note": "Needs an Abyssal summoning item"
+   }
+  ],
+  "12803": [
+   {
+    "mob": "Quickpetal / Azurepetal Flayer, Creeping Sludge",
+    "zone": "Shaper's Terrace",
+    "level": "58-60",
+    "type": "dungeon elite",
+    "chance": 36.5,
+    "kills": 572,
+    "data": "Wowhead Forever",
+    "solo": "maybe",
+    "note": "Small samples"
+   },
+   {
+    "mob": "Death Lash",
+    "zone": "Dire Maul East",
+    "level": "57-58",
+    "type": "dungeon elite",
+    "chance": 26.0,
+    "kills": 784,
+    "data": "Wowhead Forever",
+    "solo": "maybe"
+   },
+   {
+    "mob": "Phase Lasher",
+    "zone": "Dire Maul East",
+    "level": "54",
+    "type": "dungeon elite",
+    "chance": 23.7,
+    "kills": 1845,
+    "data": "Wowhead Forever",
+    "solo": "maybe"
+   },
+   {
+    "mob": "Warpwood Treant",
+    "zone": "Dire Maul East",
+    "level": "54",
+    "type": "dungeon elite",
+    "chance": 17.8,
+    "kills": 3705,
+    "data": "Wowhead Forever",
+    "solo": "maybe"
+   },
+   {
+    "mob": "Seeping Slime",
+    "zone": "Shaper's Terrace",
+    "level": "58-60",
+    "type": "dungeon elite",
+    "chance": 15.5,
+    "kills": 2116,
+    "data": "Wowhead Forever",
+    "solo": "maybe"
+   },
+   {
+    "mob": "Withered Protector",
+    "zone": "Felwood",
+    "level": "55-56",
+    "type": "normal",
+    "chance": 9.3,
+    "kills": 1820,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Tainted Grovewalker",
+    "zone": "Mount Hyjal",
+    "level": "56-57",
+    "type": "normal",
+    "chance": 6.6,
+    "kills": 226,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Decaying Horror",
+    "zone": "Western Plaguelands",
+    "level": "56-57",
+    "type": "normal",
+    "chance": 6.1,
+    "kills": 4539,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Tar Lord",
+    "zone": "Un'Goro Crater",
+    "level": "53",
+    "type": "normal",
+    "chance": 5.1,
+    "kills": 11415,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Tar Lurker",
+    "zone": "Un'Goro Crater",
+    "level": "52",
+    "type": "normal",
+    "chance": 4.9,
+    "kills": 11104,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "13444": [
+   {
+    "mob": "Quartermaster Zigris",
+    "zone": "Lower Blackrock Spire",
+    "level": "59",
+    "type": "dungeon boss",
+    "chance": 12.6,
+    "kills": 6094,
+    "data": "Wowhead Forever",
+    "solo": "group",
+    "note": "Drops a stack of 5"
+   },
+   {
+    "mob": "Grim Batol dragonkin",
+    "zone": "Wetlands",
+    "level": "58-62",
+    "type": "elite",
+    "chance": 3,
+    "kills": null,
+    "data": "Wowhead Forever",
+    "solo": "yes",
+    "note": "Approximate"
+   },
+   {
+    "mob": "Decaying Horror",
+    "zone": "Western Plaguelands",
+    "level": "56-57",
+    "type": "normal",
+    "chance": 1.7,
+    "kills": 4539,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Wailing Spectre / Damned Soul / Restless Shade",
+    "zone": "Deadwind Pass",
+    "level": "58-60",
+    "type": "normal",
+    "chance": 1.5,
+    "kills": null,
+    "data": "Wowhead Classic",
+    "solo": "yes"
+   },
+   {
+    "mob": "Tainted Shrubbery",
+    "zone": "Mount Hyjal",
+    "level": "56-57",
+    "type": "normal",
+    "chance": 1.2,
+    "kills": 19935,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Colossal Anubisath Warbringer",
+    "zone": "Silithus",
+    "level": "61-62",
+    "type": "elite",
+    "chance": 18.9,
+    "kills": 858,
+    "data": "Wowhead Forever",
+    "solo": "no",
+    "note": "Ahn'Qiraj war event only - not spawned now"
+   }
+  ],
+  "14256": [
+   {
+    "mob": "Legashi Spiritcaller / Slayer",
+    "zone": "The Barrow Deeps",
+    "level": "raid",
+    "type": "raid trash",
+    "chance": 27,
+    "kills": 500,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   },
+   {
+    "mob": "Dreadlord",
+    "zone": "Blasted Lands",
+    "level": "62",
+    "type": "elite",
+    "chance": 6.1,
+    "kills": 693,
+    "data": "Wowhead Forever",
+    "solo": "maybe"
+   },
+   {
+    "mob": "Hederine demons",
+    "zone": "Winterspring (Darkwhisper Gorge)",
+    "level": "59-61",
+    "type": "elite",
+    "chance": 5,
+    "kills": null,
+    "data": "Guide (unverified)",
+    "solo": "maybe"
+   },
+   {
+    "mob": "Felguard Sentinel",
+    "zone": "Mount Hyjal",
+    "level": "58-59",
+    "type": "normal",
+    "chance": 5,
+    "kills": 156,
+    "data": "Guide (unverified)",
+    "solo": "yes",
+    "note": "Small sample"
+   },
+   {
+    "mob": "Legashi Satyr",
+    "zone": "Azshara",
+    "level": "55-56",
+    "type": "normal",
+    "chance": 4.5,
+    "kills": 91068,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Jadefire satyrs",
+    "zone": "Felwood",
+    "level": "50-55",
+    "type": "normal",
+    "chance": 4,
+    "kills": null,
+    "data": "Guide (unverified)",
+    "solo": "yes"
+   }
+  ],
+  "12820": [
+   {
+    "mob": "High Chief Winterfall",
+    "zone": "Winterspring",
+    "level": "59",
+    "type": "elite",
+    "chance": 56.8,
+    "kills": 1062,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Winterfall furbolgs (Pathfinder, Den Watcher, Shaman, Ursa, Totemic)",
+    "zone": "Winterspring",
+    "level": "53-58",
+    "type": "normal",
+    "chance": 10.2,
+    "kills": 42000,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "7082": [
+   {
+    "mob": "High Marshal Whirlaxis",
+    "zone": "Silithus",
+    "level": "summoned",
+    "type": "summoned boss",
+    "chance": 82.5,
+    "kills": 1013,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   },
+   {
+    "mob": "Dust Stormer",
+    "zone": "Silithus",
+    "level": "55-57",
+    "type": "normal",
+    "chance": 22.9,
+    "kills": 287183,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "7069": [
+   {
+    "mob": "Whirlwind Stormwalker",
+    "zone": "Desolace",
+    "level": "35-37",
+    "type": "normal",
+    "chance": 65,
+    "kills": 4119,
+    "data": "Wowhead Forever",
+    "solo": "yes",
+    "note": "Low level - fast kills"
+   },
+   {
+    "mob": "Whirlwind Ripper",
+    "zone": "Desolace",
+    "level": "32-34",
+    "type": "normal",
+    "chance": 64.7,
+    "kills": 5743,
+    "data": "Wowhead Forever",
+    "solo": "yes",
+    "note": "Low level - fast kills"
+   },
+   {
+    "mob": "Swirling Vortex",
+    "zone": "Thousand Needles",
+    "level": "33-34",
+    "type": "normal",
+    "chance": 63.5,
+    "kills": 3898,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Dust Stormer",
+    "zone": "Silithus",
+    "level": "55-57",
+    "type": "normal",
+    "chance": 38.7,
+    "kills": 287183,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "7081": [
+   {
+    "mob": "Dust Stormer",
+    "zone": "Silithus",
+    "level": "55-57",
+    "type": "normal",
+    "chance": 36.2,
+    "kills": 287183,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "7070": [
+   {
+    "mob": "Princess Tempestria",
+    "zone": "Winterspring",
+    "level": "60",
+    "type": "rare elite",
+    "chance": 65.6,
+    "kills": 163,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Blighted Horror",
+    "zone": "Eastern Plaguelands",
+    "level": "56-57",
+    "type": "normal",
+    "chance": 20.3,
+    "kills": 23264,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Toxic Horror",
+    "zone": "Felwood",
+    "level": "53-54",
+    "type": "normal",
+    "chance": 13.7,
+    "kills": 167502,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "12808": [
+   {
+    "mob": "Risen Warrior",
+    "zone": "Scholomance",
+    "level": "59",
+    "type": "dungeon elite",
+    "chance": 12.1,
+    "kills": 2995,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   },
+   {
+    "mob": "Black Guard Sentry",
+    "zone": "Stratholme",
+    "level": "58",
+    "type": "dungeon elite",
+    "chance": 10.1,
+    "kills": 7561,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   },
+   {
+    "mob": "Eldreth Spectre",
+    "zone": "Dire Maul West",
+    "level": "58",
+    "type": "dungeon elite",
+    "chance": 9.1,
+    "kills": 3337,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   },
+   {
+    "mob": "Risen Guard",
+    "zone": "Scholomance",
+    "level": "57",
+    "type": "dungeon elite",
+    "chance": 9.0,
+    "kills": 13609,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   },
+   {
+    "mob": "Ravaged Cadaver",
+    "zone": "Stratholme",
+    "level": "56",
+    "type": "dungeon elite",
+    "chance": 8.8,
+    "kills": 20694,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   },
+   {
+    "mob": "Plague Ghoul",
+    "zone": "Stratholme",
+    "level": "57",
+    "type": "dungeon elite",
+    "chance": 7.9,
+    "kills": 29768,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   }
+  ],
+  "12809": [
+   {
+    "mob": "Stone Guardian",
+    "zone": "Shaper's Terrace",
+    "level": "58-60",
+    "type": "dungeon elite",
+    "chance": 70.1,
+    "kills": 2058,
+    "data": "Wowhead Forever",
+    "solo": "maybe"
+   },
+   {
+    "mob": "Stone Guardian",
+    "zone": "Un'Goro Crater",
+    "level": "60-61",
+    "type": "elite",
+    "chance": 35.5,
+    "kills": 10481,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "7076": [
+   {
+    "mob": "Stone Giant",
+    "zone": "The Barrow Deeps",
+    "level": "raid",
+    "type": "raid trash",
+    "chance": 88.8,
+    "kills": 429,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   },
+   {
+    "mob": "Baron Kazum",
+    "zone": "Silithus",
+    "level": "summoned",
+    "type": "summoned boss",
+    "chance": 85.7,
+    "kills": 972,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   },
+   {
+    "mob": "Stone Guardian",
+    "zone": "Un'Goro Crater",
+    "level": "60-61",
+    "type": "elite",
+    "chance": 9.9,
+    "kills": 10481,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "7078": [
+   {
+    "mob": "Prince Skaldrenox",
+    "zone": "Silithus",
+    "level": "summoned",
+    "type": "summoned boss",
+    "chance": 84,
+    "kills": 1050,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   },
+   {
+    "mob": "Living Blaze",
+    "zone": "Shaper's Terrace",
+    "level": "58-60",
+    "type": "dungeon elite",
+    "chance": 27.9,
+    "kills": 1344,
+    "data": "Wowhead Forever",
+    "solo": "maybe"
+   }
+  ],
+  "7077": [
+   {
+    "mob": "Living Blaze",
+    "zone": "Shaper's Terrace",
+    "level": "58-60",
+    "type": "dungeon elite",
+    "chance": 11.9,
+    "kills": 1344,
+    "data": "Wowhead Forever",
+    "solo": "maybe"
+   },
+   {
+    "mob": "Prince Skaldrenox",
+    "zone": "Silithus",
+    "level": "summoned",
+    "type": "summoned boss",
+    "chance": 9.6,
+    "kills": 1050,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   }
+  ],
+  "7068": [
+   {
+    "mob": "Living Blaze",
+    "zone": "Shaper's Terrace",
+    "level": "58-60",
+    "type": "dungeon elite",
+    "chance": 11,
+    "kills": 1344,
+    "data": "Wowhead Forever",
+    "solo": "maybe"
+   },
+   {
+    "mob": "Prince Skaldrenox",
+    "zone": "Silithus",
+    "level": "summoned",
+    "type": "summoned boss",
+    "chance": 9,
+    "kills": 1050,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   }
+  ],
+  "7067": [
+   {
+    "mob": "Baron Kazum",
+    "zone": "Silithus",
+    "level": "summoned",
+    "type": "summoned boss",
+    "chance": 7.7,
+    "kills": 972,
+    "data": "Wowhead Forever",
+    "solo": "group",
+    "note": "No good farm found: best sources drop it 2-8%"
+   }
+  ],
+  "8396": [
+   {
+    "mob": "Black Slayer",
+    "zone": "Blasted Lands",
+    "level": "46-48",
+    "type": "normal",
+    "chance": 29.5,
+    "kills": 170723,
+    "data": "Wowhead Forever",
+    "solo": "yes",
+    "note": "Low level - fast kills"
+   }
+  ],
+  "8394": [
+   {
+    "mob": "Redstone Crystalhide",
+    "zone": "Blasted Lands",
+    "level": "51-52",
+    "type": "normal",
+    "chance": 42.5,
+    "kills": 50568,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Redstone Basilisk",
+    "zone": "Blasted Lands",
+    "level": "47-48",
+    "type": "normal",
+    "chance": 40,
+    "kills": 76127,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "12811": [
+   {
+    "mob": "Archivist Galford",
+    "zone": "Stratholme",
+    "level": "60",
+    "type": "dungeon boss",
+    "chance": 84.1,
+    "kills": 17501,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   }
+  ],
+  "274030": [
+   {
+    "mob": "Disenchanting raid loot",
+    "zone": "Hyjal Summit / The Barrow Deeps",
+    "level": "raid",
+    "type": "disenchant",
+    "chance": null,
+    "kills": null,
+    "data": "Patch notes",
+    "solo": "group",
+    "note": "Since Dec 11, crafted raid items no longer disenchant into it"
+   }
+  ],
+  "19268": [
+   {
+    "mob": "Hydrospawn",
+    "zone": "Dire Maul East",
+    "level": "57",
+    "type": "dungeon boss",
+    "chance": 4,
+    "kills": null,
+    "data": "Guide (unverified)",
+    "solo": "yes"
+   }
+  ],
+  "14047": [
+   {
+    "mob": "Legashi Satyr",
+    "zone": "Azshara",
+    "level": "55-56",
+    "type": "normal",
+    "chance": 26.1,
+    "kills": 91068,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   },
+   {
+    "mob": "Doomguard Commander",
+    "zone": "Blasted Lands",
+    "level": "61",
+    "type": "elite",
+    "chance": 23.9,
+    "kills": 356,
+    "data": "Wowhead Forever",
+    "solo": "maybe"
+   },
+   {
+    "mob": "Dreadlord",
+    "zone": "Blasted Lands",
+    "level": "62",
+    "type": "elite",
+    "chance": 19,
+    "kills": 693,
+    "data": "Wowhead Forever",
+    "solo": "maybe"
+   }
+  ],
+  "7910": [
+   {
+    "mob": "Hive'Ashi Swarmer",
+    "zone": "Silithus",
+    "level": "57-58",
+    "type": "elite",
+    "chance": 2.4,
+    "kills": 125,
+    "data": "Wowhead Forever",
+    "solo": "yes",
+    "note": "Small Forever sample"
+   }
+  ],
+  "18335": [
+   {
+    "mob": "Doomguard Commander",
+    "zone": "Blasted Lands",
+    "level": "61",
+    "type": "elite",
+    "chance": 0.8,
+    "kills": 356,
+    "data": "Wowhead Forever",
+    "solo": "maybe"
+   },
+   {
+    "mob": "Dreadlord",
+    "zone": "Blasted Lands",
+    "level": "62",
+    "type": "elite",
+    "chance": 0.6,
+    "kills": 693,
+    "data": "Wowhead Forever",
+    "solo": "maybe"
+   }
+  ],
+  "2245": [
+   {
+    "mob": "Hive'Regal / Hive'Zora / Hive'Ashi elites",
+    "zone": "Silithus",
+    "level": "57-61",
+    "type": "elite",
+    "chance": 0.01,
+    "kills": 79910,
+    "data": "Wowhead Classic",
+    "solo": "yes",
+    "note": "Very rare BoE epic"
+   }
+  ],
+  "14505": [
+   {
+    "mob": "Dark Caster",
+    "zone": "Eastern Plaguelands",
+    "level": "56-57",
+    "type": "normal",
+    "chance": 1.63,
+    "kills": 1041,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "14500": [
+   {
+    "mob": "Dark Caster",
+    "zone": "Eastern Plaguelands",
+    "level": "56-57",
+    "type": "normal",
+    "chance": 1.15,
+    "kills": 1041,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "16214": [
+   {
+    "mob": "Vilebranch Shadowcaster",
+    "zone": "The Hinterlands (Jintha'Alor)",
+    "level": "47-48",
+    "type": "elite",
+    "chance": 3.69,
+    "kills": 2493,
+    "data": "Wowhead Forever",
+    "solo": "yes",
+    "note": "Easy at 60"
+   }
+  ],
+  "16246": [
+   {
+    "mob": "Deadwind Warlock",
+    "zone": "Deadwind Pass",
+    "level": "57-58",
+    "type": "normal",
+    "chance": 0.81,
+    "kills": 2107,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "16242": [
+   {
+    "mob": "Scarlet Enchanter",
+    "zone": "Eastern Plaguelands (Tyr's Hand)",
+    "level": "53-55",
+    "type": "elite",
+    "chance": 1.06,
+    "kills": 568,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "16252": [
+   {
+    "mob": "Scarlet Spellbinder",
+    "zone": "Western Plaguelands",
+    "level": "57-58",
+    "type": "normal",
+    "chance": 0.24,
+    "kills": 10394,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "16221": [
+   {
+    "mob": "Blackrock Sorcerer",
+    "zone": "Burning Steppes",
+    "level": "55-56",
+    "type": "normal",
+    "chance": 1.31,
+    "kills": 2742,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "16222": [
+   {
+    "mob": "Scarlet Warder",
+    "zone": "Eastern Plaguelands (Tyr's Hand)",
+    "level": "53-54",
+    "type": "elite",
+    "chance": 0.51,
+    "kills": 787,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "14510": [
+   {
+    "mob": "Scarlet Archmage",
+    "zone": "Eastern Plaguelands (Tyr's Hand)",
+    "level": "55-57",
+    "type": "elite",
+    "chance": 0.43,
+    "kills": 231,
+    "data": "Wowhead Forever",
+    "solo": "yes",
+    "note": "Small sample"
+   }
+  ],
+  "21548": [
+   {
+    "mob": "Princess Tempestria",
+    "zone": "Winterspring",
+    "level": "60",
+    "type": "rare elite",
+    "chance": 39.3,
+    "kills": 163,
+    "data": "Wowhead Classic",
+    "solo": "yes",
+    "note": "Rare spawn"
+   }
+  ],
+  "15758": [
+   {
+    "mob": "Devilsaur",
+    "zone": "Un'Goro Crater",
+    "level": "54-55",
+    "type": "elite",
+    "chance": 1.15,
+    "kills": 780,
+    "data": "Wowhead Forever",
+    "solo": "yes"
+   }
+  ],
+  "16224": [
+   {
+    "mob": "Gordok Mage-Lord",
+    "zone": "Dire Maul North",
+    "level": "57-58",
+    "type": "dungeon elite",
+    "chance": 0.6,
+    "kills": 3331,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   }
+  ],
+  "16247": [
+   {
+    "mob": "Blackhand Elite",
+    "zone": "Upper Blackrock Spire",
+    "level": "60-61",
+    "type": "dungeon elite",
+    "chance": 4.81,
+    "kills": 8199,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   }
+  ],
+  "16254": [
+   {
+    "mob": "Spectral Researcher",
+    "zone": "Scholomance",
+    "level": "58-60",
+    "type": "dungeon elite",
+    "chance": 1.61,
+    "kills": 2423,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   }
+  ],
+  "16244": [
+   {
+    "mob": "Spirestone Mystic",
+    "zone": "Lower Blackrock Spire",
+    "level": "55-56",
+    "type": "dungeon elite",
+    "chance": 9.11,
+    "kills": 3983,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   }
+  ],
+  "16248": [
+   {
+    "mob": "Thuzadin Shadowcaster",
+    "zone": "Stratholme",
+    "level": "58-59",
+    "type": "dungeon elite",
+    "chance": 0.82,
+    "kills": 13927,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   }
+  ],
+  "16249": [
+   {
+    "mob": "Crimson Sorcerer",
+    "zone": "Stratholme",
+    "level": "58-59",
+    "type": "dungeon elite",
+    "chance": 2.41,
+    "kills": 5809,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   }
+  ],
+  "13520": [
+   {
+    "mob": "Grand Crusader Dathrohan",
+    "zone": "Stratholme",
+    "level": "62",
+    "type": "dungeon boss",
+    "chance": 4.35,
+    "kills": 7609,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   }
+  ],
+  "13521": [
+   {
+    "mob": "Ras Frostwhisper",
+    "zone": "Scholomance",
+    "level": "62",
+    "type": "dungeon boss",
+    "chance": 4.35,
+    "kills": 10577,
+    "data": "Wowhead Forever",
+    "solo": "group"
+   }
+  ]
+ }
+}

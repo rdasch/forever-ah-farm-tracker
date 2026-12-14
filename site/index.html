@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forever AH Farm Tracker</title>
+<link rel="stylesheet" href="style.css">
+<script>const whTooltips = {colorLinks: false, iconizeLinks: true, renameLinks: false, iconSize: 'small'};</script>
+<script src="https://wow.zamimg.com/js/tooltips.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Forever AH Farm Tracker</h1>
+    <div id="status" class="muted">Loading…</div>
+  </div>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search items…" autocomplete="off">
+    <div class="seg" id="window">
+      <button data-w="24" class="on">24 hours</button><button data-w="7">7 days</button>
+    </div>
+    <label>Min price <input id="minPrice" type="number" min="0" step="0.1" value="0.05"> g</label>
+    <label>Min sold/day <input id="minSold" type="number" min="0" step="1" value="2"></label>
+    <select id="cat">
+      <option value="">All types</option><option value="goods">Materials &amp; goods</option>
+      <option value="consumable">Consumables</option><option value="recipe">Recipes</option>
+      <option value="gear">Gear</option>
+    </select>
+  </div>
+</header>
+
+<div id="notice" class="notice hidden"></div>
+
+<main>
+  <section id="searchResults" class="card wide hidden">
+    <h2>Search results</h2><div class="tbl"></div>
+  </section>
+  <div class="grid">
+    <section class="card" id="gainers"><h2>Top gainers <span class="w"></span></h2><div class="tbl"></div></section>
+    <section class="card" id="losers"><h2>Top losers <span class="w"></span></h2><div class="tbl"></div></section>
+    <section class="card" id="volume"><h2>Most sold (quantity) <span class="w"></span></h2><div class="tbl"></div></section>
+    <section class="card" id="gold"><h2>Most gold moved <span class="w"></span></h2><div class="tbl"></div></section>
+    <section class="card" id="rate"><h2>Highest sale rate</h2><div class="tbl"></div></section>
+    <section class="card" id="pricey"><h2>High-priced items that sell</h2><div class="tbl"></div></section>
+    <section class="card" id="farmable"><h2>Farmable movers (items with known sources)</h2><div class="tbl"></div></section>
+  </div>
+  <section class="card wide" id="all">
+    <h2>All items</h2>
+    <div class="tbl"></div>
+    <div class="pager"><button id="prev">‹ Prev</button><span id="page"></span><button id="next">Next ›</button></div>
+  </section>
+  <p class="muted foot">
+    Data: Blizzard Game Data API (WoW Forever, US PvP Horde auction house), snapshotted hourly.
+    "Sold" is estimated from auctions that disappear before they expire (cancellations count as sales).
+    TSM region figures come from the TradeSkillMaster app. Sources are curated from Wowhead and guides.
+  </p>
+</main>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div id="detail"></div>
+  </div>
+</div>
+</body>
+</html>

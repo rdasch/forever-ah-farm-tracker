@@ -1,0 +1,94 @@
+name: Collect auction house
+
+on:
+  schedule:
+    - cron: "7 * * * *"     # Blizzard publishes about hourly; two checks an hour catch each snapshot
+    - cron: "37 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**", "build/**", "collector/**", "sources/**", "seed/**", ".github/workflows/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Load data branch
+        run: |
+          mkdir -p data-branch
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git fetch --depth 1 origin data
+            git --work-tree=data-branch checkout FETCH_HEAD -- .
+            git reset -q
+          fi
+          ls -la data-branch
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+
+      - name: Restore previous snapshot
+        uses: actions/cache/restore@v4
+        with:
+          path: state
+          key: state-${{ github.run_id }}
+          restore-keys: state-
+
+      - name: Collect snapshot
+        id: collect
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+          REGION: us
+          HOUSE_ID: "113"
+        run: python collector/collect.py --data data-branch --state state
+
+      - name: Save snapshot state
+        if: steps.collect.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: state
+          key: state-${{ github.run_id }}
+
+      - name: Build site
+        if: steps.collect.outputs.changed == 'true' || github.event_name != 'schedule'
+        run: python build/build_site.py --data data-branch --out _site
+
+      - name: Save data branch
+        if: steps.collect.outputs.changed == 'true'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd data-branch
+          rm -rf .git
+          git init -q -b data
+          git add -A
+          git -c user.name="ah-collector" -c user.email="actions@users.noreply.github.com" commit -qm "data $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+
+      - name: Upload site
+        if: steps.collect.outputs.changed == 'true' || github.event_name != 'schedule'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy site
+        id: deploy
+        if: steps.collect.outputs.changed == 'true' || github.event_name != 'schedule'
+        uses: actions/deploy-pages@v4
