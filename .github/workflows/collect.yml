@@ -67,7 +67,7 @@ jobs:
           key: state-${{ github.run_id }}
 
       - name: Build site
-        if: steps.collect.outputs.changed == 'true' || github.event_name != 'schedule'
+        if: steps.collect.outputs.changed == 'true' || github.event_name == 'push'
         run: python build/build_site.py --data data-branch --out _site
 
       - name: Save data branch
@@ -83,12 +83,12 @@ jobs:
           git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
 
       - name: Upload site
-        if: steps.collect.outputs.changed == 'true' || github.event_name != 'schedule'
+        if: steps.collect.outputs.changed == 'true' || github.event_name == 'push'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
       - name: Deploy site
         id: deploy
-        if: steps.collect.outputs.changed == 'true' || github.event_name != 'schedule'
+        if: steps.collect.outputs.changed == 'true' || github.event_name == 'push'
         uses: actions/deploy-pages@v4
