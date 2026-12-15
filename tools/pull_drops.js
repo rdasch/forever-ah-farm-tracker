@@ -19,10 +19,13 @@ async function pullDrops(itemId) {
   }
   const raw = h.slice(i, end + 1);
   let rows; try { rows = JSON.parse(raw); } catch (e) { rows = (new Function('return ' + raw))(); }
-  const avgStack = ps => {               // pctstack: {"1": share, "2": share, ...} -> average stack size
-    if (!ps || typeof ps !== 'object') return 1;
+  const avgStack = ps => {               // pctstack: "{2: 66.05,3: 33.95}" (not JSON) or object -> average stack size
+    if (!ps) return 1;
+    const pairs = typeof ps === 'string'
+      ? [...ps.matchAll(/(\d+)\s*:\s*([\d.]+)/g)].map(m => [m[1], m[2]])
+      : Object.entries(ps);
     let n = 0, t = 0;
-    for (const [size, share] of Object.entries(ps)) { n += +share; t += +size * +share; }
+    for (const [size, share] of pairs) { n += +share; t += +size * +share; }
     return n ? +(t / n).toFixed(2) : 1;
   };
   return {
@@ -30,7 +33,7 @@ async function pullDrops(itemId) {
     droppers: rows.filter(x => x.outof).map(x => ({
       id: x.id, name: x.name, min: x.minlevel || null, max: x.maxlevel || null, cls: x.classification || 0,
       loc: x.location || [], count: x.count, outof: x.outof, classic: x.classicEra ? 1 : 0,
-      stack: avgStack(typeof x.pctstack === 'string' ? JSON.parse(x.pctstack || 'null') : x.pctstack),
+      stack: avgStack(x.pctstack),
     })).sort((a, b) => b.count / b.outof - a.count / a.outof),
   };
 }
