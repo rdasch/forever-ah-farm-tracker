@@ -201,6 +201,10 @@ def build(data_dir, seed_dir, sources_path, site_dir, out):
 
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(site_dir, out)
+    stamp = str(int(time.time()))           # cache-buster so browsers never mix old and new app.js/style.css
+    ip = os.path.join(out, "index.html")
+    with open(ip) as f: html = f.read()
+    with open(ip, "w") as f: f.write(html.replace("__V__", stamp))
     os.makedirs(os.path.join(out, "data", "items"), exist_ok=True)
     fields = ["id", "name", "quality", "cat", "ilvl", "mkt", "min", "listings", "qty", "ch24", "ch7",
               "sold24", "sold7", "gold24", "gold7", "rate7", "tsm_spd", "tsm_rate", "tsm_sale", "src", "spark"]

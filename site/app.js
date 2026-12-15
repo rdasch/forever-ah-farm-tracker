@@ -209,7 +209,7 @@ function curatedTable(srcs) {
 // ---------- item detail
 async function loadShard(id) {
   const k = id % SHARDS;
-  if (!state.shardCache.has(k)) state.shardCache.set(k, fetch(`data/items/${k}.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+  if (!state.shardCache.has(k)) state.shardCache.set(k, fetch(`data/items/${k}.json?v=${state.meta.generated}`).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
   return (await state.shardCache.get(k))[id] || { h: [], d: [], s: [] };
 }
 const stat = (k, v) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`;
@@ -259,9 +259,9 @@ async function openItem(id) {
     ? '<span class="pending">Drop data requested · waiting for Claude</span>'
     : `<a class="btn" href="${requestUrl(it, !!wh)}" target="_blank" rel="noopener">${wh ? 'Refresh drop data' : 'Request drop data'}</a>`;
 }
-function drawCharts(hist, range) {
+function drawCharts(hist, range, tries = 0) {
   state.charts.forEach(c => c.destroy()); state.charts = [];
-  if (!window.Chart) return;
+  if (!window.Chart) { if (tries < 40) setTimeout(() => drawCharts(hist, range, tries + 1), 250); return; }
   const day = d => Math.floor(Date.parse(d + 'T12:00:00Z') / 1000);
   const seed = hist.s.map(r => ({ t: r[0], mkt: r[1], min: r[2], qty: null, sold: null }));
   let pts = range === 'h'
@@ -294,8 +294,8 @@ function drawCharts(hist, range) {
 // ---------- boot
 async function init() {
   const [sum, src] = await Promise.all([
-    fetch('data/summary.json').then(r => r.json()),
-    fetch('data/sources.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    fetch('data/summary.json', { cache: 'no-cache' }).then(r => r.json()),
+    fetch('data/sources.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : {})).catch(() => ({})),
   ]);
   state.meta = sum;
   state.items = sum.items.map(row => Object.fromEntries(sum.fields.map((f, i) => [f, row[i]])));
@@ -313,8 +313,11 @@ async function init() {
   const h = location.hash.match(/item=(\d+)/);
   if (h) openItem(+h[1]);
 }
+const stillLoading = () => /^Loading/.test($('#status').textContent);
+window.addEventListener('error', e => { if (stillLoading()) $('#status').textContent = 'Page error: ' + e.message + ' (try Ctrl+F5)'; });
 document.addEventListener('DOMContentLoaded', () => {
-  init().catch(e => { $('#status').textContent = 'Could not load data: ' + e.message; });
+  init().catch(e => { $('#status').textContent = 'Could not load data: ' + e.message + ' (try Ctrl+F5)'; });
+  setTimeout(() => { if (stillLoading()) $('#status').textContent = 'Still loading… if this sticks, press Ctrl+F5'; }, 15000);
   $('#window').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     state.win = +b.dataset.w;
