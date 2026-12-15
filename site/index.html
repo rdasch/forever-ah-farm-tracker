@@ -35,19 +35,11 @@
 <div id="notice" class="notice hidden"></div>
 
 <main>
-  <section id="searchResults" class="card wide hidden">
+  <section id="searchResults" class="card hidden">
     <h2>Search results</h2><div class="tbl"></div>
   </section>
-  <div class="grid">
-    <section class="card" id="gainers"><h2>Top gainers <span class="w"></span></h2><div class="tbl"></div></section>
-    <section class="card" id="losers"><h2>Top losers <span class="w"></span></h2><div class="tbl"></div></section>
-    <section class="card" id="volume"><h2>Most sold (quantity) <span class="w"></span></h2><div class="tbl"></div></section>
-    <section class="card" id="gold"><h2>Most gold moved <span class="w"></span></h2><div class="tbl"></div></section>
-    <section class="card" id="rate"><h2>Highest sale rate</h2><div class="tbl"></div></section>
-    <section class="card" id="pricey"><h2>High-priced items that sell</h2><div class="tbl"></div></section>
-    <section class="card" id="farmable"><h2>Farmable movers (items with known sources)</h2><div class="tbl"></div></section>
-  </div>
-  <section class="card wide" id="all">
+  <div id="sections"></div>
+  <section class="card" id="all">
     <h2>All items</h2>
     <div class="tbl"></div>
     <div class="pager"><button id="prev">‹ Prev</button><span id="page"></span><button id="next">Next ›</button></div>
@@ -55,7 +47,7 @@
   <p class="muted foot">
     Data: Blizzard Game Data API (WoW Forever, US PvP Horde auction house), snapshotted hourly.
     "Sold" is estimated from auctions that disappear before they expire (cancellations count as sales).
-    TSM region figures come from the TradeSkillMaster app. Sources are curated from Wowhead and guides.
+    TSM region figures come from the TradeSkillMaster app. Drop data comes from Wowhead, pulled on request.
   </p>
 </main>
 

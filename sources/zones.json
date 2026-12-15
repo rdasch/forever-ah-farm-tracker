@@ -1,0 +1,330 @@
+{
+"1": [
+"Dun Morogh",
+"open"
+],
+"3": [
+"Badlands",
+"open"
+],
+"4": [
+"Blasted Lands",
+"open"
+],
+"8": [
+"Swamp of Sorrows",
+"open"
+],
+"10": [
+"Duskwood",
+"open"
+],
+"11": [
+"Wetlands",
+"open"
+],
+"12": [
+"Elwynn Forest",
+"open"
+],
+"14": [
+"Durotar",
+"open"
+],
+"15": [
+"Dustwallow Marsh",
+"open"
+],
+"16": [
+"Azshara",
+"open"
+],
+"17": [
+"The Barrens",
+"open"
+],
+"28": [
+"Western Plaguelands",
+"open"
+],
+"33": [
+"Stranglethorn Vale",
+"open"
+],
+"36": [
+"Alterac Mountains",
+"open"
+],
+"38": [
+"Loch Modan",
+"open"
+],
+"40": [
+"Westfall",
+"open"
+],
+"41": [
+"Deadwind Pass",
+"open"
+],
+"44": [
+"Redridge Mountains",
+"open"
+],
+"45": [
+"Arathi Highlands",
+"open"
+],
+"46": [
+"Burning Steppes",
+"open"
+],
+"47": [
+"The Hinterlands",
+"open"
+],
+"51": [
+"Searing Gorge",
+"open"
+],
+"85": [
+"Tirisfal Glades",
+"open"
+],
+"130": [
+"Silverpine Forest",
+"open"
+],
+"139": [
+"Eastern Plaguelands",
+"open"
+],
+"141": [
+"Teldrassil",
+"open"
+],
+"148": [
+"Darkshore",
+"open"
+],
+"215": [
+"Mulgore",
+"open"
+],
+"267": [
+"Hillsbrad Foothills",
+"open"
+],
+"331": [
+"Ashenvale",
+"open"
+],
+"357": [
+"Feralas",
+"open"
+],
+"361": [
+"Felwood",
+"open"
+],
+"400": [
+"Thousand Needles",
+"open"
+],
+"405": [
+"Desolace",
+"open"
+],
+"406": [
+"Stonetalon Mountains",
+"open"
+],
+"440": [
+"Tanaris",
+"open"
+],
+"490": [
+"Un'Goro Crater",
+"open"
+],
+"493": [
+"Moonglade",
+"open"
+],
+"616": [
+"Mount Hyjal",
+"open"
+],
+"618": [
+"Winterspring",
+"open"
+],
+"1377": [
+"Silithus",
+"open"
+],
+"15531": [
+"The Tainted Scar",
+"open"
+],
+"1583": [
+"Blackrock Spire",
+"dungeon"
+],
+"1584": [
+"Blackrock Depths",
+"dungeon"
+],
+"2017": [
+"Stratholme",
+"dungeon"
+],
+"2057": [
+"Scholomance",
+"dungeon"
+],
+"2557": [
+"Dire Maul",
+"dungeon"
+],
+"2100": [
+"Maraudon",
+"dungeon"
+],
+"1477": [
+"Sunken Temple",
+"dungeon"
+],
+"1337": [
+"Uldaman",
+"dungeon"
+],
+"978": [
+"Zul'Farrak",
+"dungeon"
+],
+"796": [
+"Scarlet Monastery",
+"dungeon"
+],
+"722": [
+"Razorfen Downs",
+"dungeon"
+],
+"491": [
+"Razorfen Kraul",
+"dungeon"
+],
+"719": [
+"Blackfathom Deeps",
+"dungeon"
+],
+"1581": [
+"The Deadmines",
+"dungeon"
+],
+"717": [
+"The Stockade",
+"dungeon"
+],
+"718": [
+"Wailing Caverns",
+"dungeon"
+],
+"209": [
+"Shadowfang Keep",
+"dungeon"
+],
+"721": [
+"Gnomeregan",
+"dungeon"
+],
+"2437": [
+"Ragefire Chasm",
+"dungeon"
+],
+"16667": [
+"Shaper's Terrace",
+"dungeon"
+],
+"16871": [
+"The Barrow Deeps",
+"raid"
+],
+"2717": [
+"Molten Core",
+"raid"
+],
+"2159": [
+"Onyxia's Lair",
+"raid"
+],
+"2677": [
+"Blackwing Lair",
+"raid"
+],
+"1977": [
+"Zul'Gurub",
+"raid"
+],
+"3429": [
+"Ruins of Ahn'Qiraj",
+"raid"
+],
+"3428": [
+"Ahn'Qiraj",
+"raid"
+],
+"3456": [
+"Naxxramas",
+"raid"
+],
+"2597": [
+"Alterac Valley",
+"battleground"
+],
+"3277": [
+"Warsong Gulch",
+"battleground"
+],
+"3358": [
+"Arathi Basin",
+"battleground"
+],
+"1497": [
+"Undercity",
+"city"
+],
+"1519": [
+"Stormwind City",
+"city"
+],
+"1537": [
+"Ironforge",
+"city"
+],
+"1637": [
+"Orgrimmar",
+"city"
+],
+"1657": [
+"Darnassus",
+"city"
+],
+"1638": [
+"Thunder Bluff",
+"city"
+],
+"16018": [
+"Feralas (Dream Bough)",
+"open"
+],
+"16029": [
+"The Hinterlands (Seradane)",
+"open"
+],
+"16169": [
+"Ashenvale (Bough Shadow)",
+"open"
+]
+}

@@ -108,6 +108,29 @@ def nearest(series, target, window, idx=1):
     return best
 
 
+def spark(points, latest, buckets=28):
+    """Price over the last 7 days in 6-hour buckets, scaled 0-99 (None when too little data)."""
+    start = latest - 7 * DAY
+    vals = [None] * buckets
+    for ts, v in sorted(points):
+        if v is None or ts < start - 12 * 3600:
+            continue
+        b = min(buckets - 1, max(0, int((ts - start) / (7 * DAY / buckets))))
+        vals[b] = v
+    last = None
+    for i in range(buckets):                     # carry the last known price forward
+        if vals[i] is None:
+            vals[i] = last
+        last = vals[i]
+    vals = [v for v in vals if v is not None]
+    if len(vals) < 2:
+        return None
+    lo, hi = min(vals), max(vals)
+    if hi == lo:
+        return [50] * len(vals)
+    return [round((v - lo) / (hi - lo) * 99) for v in vals]
+
+
 def pct(now, then):
     if not now or not then:
         return None
@@ -168,7 +191,8 @@ def build(data_dir, seed_dir, sources_path, site_dir, out):
                         round(mkt) if mkt else None, mn, n, qty,
                         pct(mkt, p24), pct(mkt, p7),
                         round(sold24, 1), round(sold7, 1), round(gold24), round(gold7), rate7,
-                        reg[0], reg[1], reg[2], src])
+                        reg[0], reg[1], reg[2], src,
+                        spark([(r[0], r[1]) for r in s] + [(r[0], r[4]) for r in h], latest) if mkt else None])
         shards[item % SHARDS][item] = {
             "h": [[r[0], r[4] and round(r[4]), r[3], r[2], r[1], r[6]] for r in h if r[0] > latest - 8 * DAY],
             "d": [[r[0], r[4] and round(r[4]), r[3], r[2], r[1], r[5]] for r in d],
@@ -179,7 +203,7 @@ def build(data_dir, seed_dir, sources_path, site_dir, out):
     shutil.copytree(site_dir, out)
     os.makedirs(os.path.join(out, "data", "items"), exist_ok=True)
     fields = ["id", "name", "quality", "cat", "ilvl", "mkt", "min", "listings", "qty", "ch24", "ch7",
-              "sold24", "sold7", "gold24", "gold7", "rate7", "tsm_spd", "tsm_rate", "tsm_sale", "src"]
+              "sold24", "sold7", "gold24", "gold7", "rate7", "tsm_spd", "tsm_rate", "tsm_sale", "src", "spark"]
     with open(os.path.join(out, "data", "summary.json"), "w") as f:
         json.dump({"generated": int(time.time()), "latest": latest, "hours_collected": hours_collected,
                    "sales_hours_24": sales_hours_24, "sales_hours_7d": sales_hours_7d,
@@ -188,8 +212,18 @@ def build(data_dir, seed_dir, sources_path, site_dir, out):
     for k, v in shards.items():
         with open(os.path.join(out, "data", "items", f"{k}.json"), "w") as f:
             json.dump(v, f, separators=(",", ":"))
-    if os.path.exists(sources_path):
-        shutil.copy(sources_path, os.path.join(out, "data", "sources.json"))
+    src_dir = os.path.dirname(sources_path)
+    curated = json.load(open(sources_path)).get("items", {}) if os.path.exists(sources_path) else {}
+    pulled = {}
+    for path in glob.glob(os.path.join(src_dir, "wowhead", "*.json")):
+        d = json.load(open(path))
+        pulled[str(d["item"])] = d
+    zones_path = os.path.join(src_dir, "zones.json")
+    zones = json.load(open(zones_path)) if os.path.exists(zones_path) else {}
+    unav_path = os.path.join(src_dir, "unavailable.json")
+    unavailable = json.load(open(unav_path)) if os.path.exists(unav_path) else {}
+    with open(os.path.join(out, "data", "sources.json"), "w") as f:
+        json.dump({"items": curated, "wowhead": pulled, "zones": zones, "unavailable": unavailable}, f, separators=(",", ":"))
     print(f"built {len(summary)} items; {hours_collected} hourly snapshots; latest "
           f"{dt.datetime.fromtimestamp(latest, dt.timezone.utc):%Y-%m-%d %H:%M} UTC")
 

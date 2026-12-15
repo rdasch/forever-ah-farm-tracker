@@ -8,6 +8,13 @@ Hourly price, volume and sales tracker for the **WoW Forever US PvP Horde auctio
 - **Seeds** (`seed/`): item names, and TSM snapshots from Dec 8–13, 2026 so 7-day changes work before a week of hourly data exists.
 - **Sources** (`sources/sources.json`): curated drop sources (Wowhead Forever/Classic drop counts and guides).
 
+## Drop data requests
+On any item page, **Request drop data** opens a pre-filled GitHub issue titled `Drop data: <item> (<id>)`.
+Ask Claude to "pull the drop requests": it opens each requested item's Wowhead Forever page in the browser
+(one page load per item, normal browsing pace), saves the "Dropped by" list to `sources/wowhead/<id>.json`
+with `tools/save_pull.py`, and the commit closes the issue. `sources/zones.json` maps zone IDs to names and
+dungeon/raid type; `sources/unavailable.json` marks NPCs that aren't spawned (e.g. Ahn'Qiraj war event).
+
 ## How sales are estimated
 An auction that disappears with 2+ hours left was bought (or cancelled); with under 30 minutes left it expired; 30m–2h counts half. Commodity listings whose quantity drops count the difference as sold. Gaps over 3 hours are skipped. Cancellations can't be told apart from purchases, so treat "sold" as an upper estimate.
 
