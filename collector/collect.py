@@ -31,7 +31,10 @@ ITEM_NAMESPACES = [f"static-forever-{REGION}", f"static-classic1x-{REGION}", f"s
 TL = {"SHORT": 0, "MEDIUM": 1, "LONG": 2, "VERY_LONG": 3}
 MAX_GAP = 3 * 3600          # skip sale estimates across gaps longer than this
 NAME_LOOKUPS_PER_RUN = 250
-HOURLY_FIELDS = ["ts", "item", "n", "qty", "min", "mkt", "med", "sold", "sold_val", "exp"]
+HOURLY_FIELDS = ["ts", "item", "n", "qty", "min", "mkt", "med", "sold", "sold_val", "exp", "cxl"]
+SALES_METHOD = 2            # 2 = cheapest-first + repost detection (see estimate_sales)
+CHEAPER_TOL = 1.10         # a vanished listing priced >10% above a still-listed copy was not bought
+THIN_MARKET = 15           # repost detection applies to items with at most this many listings
 
 
 def log(*a):
@@ -170,8 +173,16 @@ def fetch_snapshot(api, state):
 
 
 # ------------------------------------------------------------ summarising
+def variant(item):
+    """Random-suffix key, so "of the Eagle" and "of the Monkey" copies are compared separately."""
+    v = item.get("rand") or item.get("random_enchantment") or 0
+    if isinstance(v, dict):
+        v = v.get("id", 0)
+    return int(v) if isinstance(v, (int, float, str)) and str(v).lstrip("-").isdigit() else 0
+
+
 def parse(auctions):
-    """auction id -> (item, qty, unit price in copper or None, time-left code)"""
+    """auction id -> (item, qty, unit price in copper or None, time-left code, suffix variant)"""
     out = {}
     for a in auctions:
         try:
@@ -182,13 +193,13 @@ def parse(auctions):
         unit = a.get("unit_price")
         if unit is None and a.get("buyout"):
             unit = a["buyout"] / q
-        out[a["id"]] = (item, q, int(unit) if unit else None, TL.get(a.get("time_left"), 3))
+        out[a["id"]] = (item, q, int(unit) if unit else None, TL.get(a.get("time_left"), 3), variant(a["item"]))
     return out
 
 
 def summarise(cur):
     by_item = defaultdict(list)
-    for item, q, unit, _tl in cur.values():
+    for item, q, unit, *_ in cur.values():
         by_item[item].append((unit, q))
     rows = {}
     for item, lst in by_item.items():
@@ -215,29 +226,71 @@ def summarise(cur):
         else:
             mkt = med = mn = None
         rows[item] = {"n": len(lst), "qty": qty, "min": mn, "mkt": mkt, "med": med,
-                      "sold": 0.0, "sold_val": 0.0, "exp": 0.0}
+                      "sold": 0.0, "sold_val": 0.0, "exp": 0.0, "cxl": 0.0}
     return rows
 
 
 def estimate_sales(prev, cur, rows, prev_ts, ts):
-    """Auctions that vanished with 2h+ left were bought (or cancelled); with <30m left they expired."""
+    """Classify every listing that left the AH between two snapshots as bought, expired or cancelled.
+
+    1. Expired: it had under 30 minutes left (half of it when it had 30 min - 2 h left).
+    2. Cancelled - cheaper copy skipped: buyers take the cheapest copy, so if a copy of the same item
+       (same random suffix) at least 10% cheaper is still listed, this one was pulled, not bought.
+    3. Cancelled - repost: on thin markets (<= 15 listings), if a new listing of the same item and stack
+       size appeared at a lower price, the seller pulled theirs to undercut/repost.
+    4. Otherwise it counts as bought. A commodity stack that shrank counts the missing units as bought.
+    Gold moved = bought units x the price they were listed at.
+    """
     if not prev or not prev_ts or ts - prev_ts <= 0 or ts - prev_ts > MAX_GAP:
         return False
-    for aid, (item, q, unit, tl) in prev.items():
+    groups = defaultdict(lambda: {"gone": [], "kept": [], "new": [], "n": 0})
+    for aid, a in prev.items():
+        item, q, unit, tl = a[:4]
+        g = groups[(item, a[4] if len(a) > 4 else 0)]
+        g["n"] += 1
         now = cur.get(aid)
         if now is None:
-            sold_w = 1.0 if tl >= 2 else (0.5 if tl == 1 else 0.0)
-            sold_q, exp_q = q * sold_w, q * (1 - sold_w)
-        elif now[1] < q:          # partly bought commodity listing
-            sold_q, exp_q = q - now[1], 0.0
+            g["gone"].append((q, unit, tl))
         else:
-            continue
-        r = rows.setdefault(item, {"n": 0, "qty": 0, "min": None, "mkt": None, "med": None,
-                                   "sold": 0.0, "sold_val": 0.0, "exp": 0.0})
-        r["sold"] += sold_q
-        r["exp"] += exp_q
-        if unit:
-            r["sold_val"] += sold_q * unit
+            g["kept"].append((q, unit, now[1]))
+    for aid, a in cur.items():
+        if aid not in prev:
+            groups[(a[0], a[4] if len(a) > 4 else 0)]["new"].append((a[1], a[2]))
+
+    for (item, _v), g in groups.items():
+        sold = exp = cxl = val = 0.0
+        # partly bought stacks (unit price unchanged, quantity went down)
+        for q, unit, q_now in g["kept"]:
+            if q_now < q:
+                sold += q - q_now
+                val += (q - q_now) * (unit or 0)
+        still = [u for q, u, q_now in g["kept"] if u and q_now >= q]   # copies nobody touched
+        cheapest_left = min(still) if still else None
+        new = sorted(g["new"], key=lambda x: (x[1] or 0))
+        used = [False] * len(new)
+        for q, unit, tl in sorted(g["gone"], key=lambda x: (x[1] or 0)):
+            buy_w = 1.0 if tl >= 2 else (0.5 if tl == 1 else 0.0)
+            exp += q * (1 - buy_w)
+            if not buy_w:
+                continue
+            if unit and cheapest_left and unit > cheapest_left * CHEAPER_TOL:
+                cxl += q * buy_w
+                continue
+            if g["n"] <= THIN_MARKET and unit:
+                hit = next((i for i, (nq, nu) in enumerate(new) if not used[i] and nq == q and nu and nu < unit), None)
+                if hit is not None:
+                    used[hit] = True
+                    cxl += q * buy_w
+                    continue
+            sold += q * buy_w
+            val += q * buy_w * (unit or 0)
+        if sold or exp or cxl:
+            r = rows.setdefault(item, {"n": 0, "qty": 0, "min": None, "mkt": None, "med": None,
+                                       "sold": 0.0, "sold_val": 0.0, "exp": 0.0, "cxl": 0.0})
+            r["sold"] += sold
+            r["sold_val"] += val
+            r["exp"] += exp
+            r["cxl"] += cxl
     return True
 
 
@@ -246,22 +299,20 @@ def append_hourly(data_dir, ts, rows):
     day = dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime("%Y-%m-%d")
     os.makedirs(os.path.join(data_dir, "hourly"), exist_ok=True)
     path = os.path.join(data_dir, "hourly", day + ".csv.gz")
-    existing = ""
+    old = []
     if os.path.exists(path):
-        existing = gzip.open(path, "rt").read()
-        # drop any rows already stored for this snapshot (re-runs)
-        lines = existing.splitlines()
-        existing = "\n".join([lines[0]] + [l for l in lines[1:] if not l.startswith(f"{ts},")]) + "\n"
-    buf = io.StringIO()
-    w = csv.writer(buf)
-    if not existing:
-        w.writerow(HOURLY_FIELDS)
+        with gzip.open(path, "rt") as f:
+            old = [r for r in csv.DictReader(f) if r["ts"] != str(ts)]   # drop rows of a re-run snapshot
     fmt = lambda v: "" if v is None else (round(v, 2) if isinstance(v, float) else v)
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, HOURLY_FIELDS, restval="", extrasaction="ignore")
+    w.writeheader()
+    w.writerows(old)
     for item in sorted(rows):
         r = rows[item]
-        w.writerow([ts, item] + [fmt(r[k]) for k in HOURLY_FIELDS[2:]])
+        w.writerow({"ts": ts, "item": item, **{k: fmt(r.get(k)) for k in HOURLY_FIELDS[2:]}})
     with gzip.open(path, "wt") as f:
-        f.write(existing + buf.getvalue())
+        f.write(buf.getvalue())
     return path
 
 
@@ -343,7 +394,8 @@ def main():
     meta_path = os.path.join(a.data, "meta.json")
     meta = json.load(open(meta_path)) if os.path.exists(meta_path) else {"snapshots": []}
     meta["snapshots"] = (meta.get("snapshots", []) + [{"ts": ts, "auctions": len(cur), "items": len(rows),
-                                                       "sales_estimated": diffed}])[-2000:]
+                                                       "sales_estimated": diffed,
+                                                       "sales_method": SALES_METHOD if diffed else None}])[-2000:]
     meta.update({"house": HOUSE, "region": REGION, "ruleset": state.get("ruleset"), "last_ts": ts})
     json.dump(meta, open(meta_path, "w"), indent=1)
     log(f"snapshot {dt.datetime.fromtimestamp(ts, dt.timezone.utc):%Y-%m-%d %H:%M} UTC: "

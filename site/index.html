@@ -21,9 +21,9 @@
     <div class="seg" id="window">
       <button data-w="24" class="on">24 hours</button><button data-w="7">7 days</button>
     </div>
-    <label>Min price <input id="minPrice" type="number" min="0" step="0.1" value="0.05"> g</label>
-    <label>Min sold/day <input id="minSold" type="number" min="0" step="1" value="2"></label>
-    <label title="Gainers and losers only">Movers: min gold/day <input id="minGold" type="number" min="0" step="1" value="5"> g</label>
+    <label title="Hide items whose current market price is below this (in gold; 0.1 = 10 silver)">Min price <input id="minPrice" type="number" min="0" step="0.1" value="0.05"> g</label>
+    <label title="Hide items with fewer units bought per day than this">Min sold/day <input id="minSold" type="number" min="0" step="1" value="2"></label>
+    <label title="Hide items with less gold spent on them per day than this (applies to every section)">Min gold/day <input id="minGold" type="number" min="0" step="1" value="5"> g</label>
     <select id="cat">
       <option value="">All types</option><option value="goods">Materials &amp; goods</option>
       <option value="consumable">Consumables</option><option value="recipe">Recipes</option>

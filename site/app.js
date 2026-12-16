@@ -31,7 +31,7 @@ const fpct = p => (p == null ? '–' : (p > 0 ? '+' : '') + p.toFixed(1) + '%');
 const cls = p => (p == null ? '' : p > 0 ? 'up' : p < 0 ? 'down' : '');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const when = ts => new Date(ts * 1000).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-const whLink = it => `<a href="https://www.wowhead.com/forever/item=${it.id}" class="q${it.quality}" target="_blank" rel="noopener">${esc(it.name)}</a>`;
+const whLink = it => `<a href="https://www.wowhead.com/forever/item=${it.id}" class="q${it.quality}" target="_blank" rel="noopener"${/^Item \d+$/.test(it.name) ? ' data-wh-rename-link="true"' : ''}>${esc(it.name)}</a>`;
 
 // 7-day trend line (values already scaled 0-99 by the build); green when it ended higher than it started
 function sparkSvg(v) {
@@ -42,47 +42,56 @@ function sparkSvg(v) {
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 }
 
-// ---------- sales metrics (own estimates once enough hours exist, otherwise TSM region figures)
-function useEstimates() { return state.win === 24 ? state.meta.sales_hours_24 >= 6 : state.meta.sales_hours_7d >= 24; }
+// ---------- sales metrics (this AH only, per day, from hours tracked with the current sales rules)
+const W = () => (state.win === 24 ? '24' : '7');
 function m(it) {
-  const est = useEstimates();
-  const days = state.win === 24 ? 1 : 7;
-  const sold = est ? (state.win === 24 ? it.sold24 : it.sold7) : (it.tsm_spd != null ? it.tsm_spd * days : null);
-  const gold = est ? (state.win === 24 ? it.gold24 : it.gold7) : (it.tsm_spd != null && it.tsm_sale ? it.tsm_spd * it.tsm_sale * days : null);
-  const perDay = sold == null ? null : sold / days;
-  const rate = state.meta.sales_hours_7d >= 24 && it.rate7 != null ? it.rate7 : (it.tsm_rate != null ? it.tsm_rate / 10 : null);
-  return { sold, gold, perDay, rate, ch: state.win === 24 ? it.ch24 : it.ch7, est };
+  const w = W();
+  return { perDay: it['spd' + w], gold: it['gpd' + w], asp: it['asp' + w], rate: it['rate' + w],
+           was: it['was' + w], ch: it['ch' + w], units: it['units' + w] };
 }
+const salesReady = () => (state.win === 24 ? state.meta.sales_hours_24 : state.meta.sales_hours_7d) >= state.meta.min_sales_hours;
 function passes(it) {
   const minP = parseFloat($('#minPrice').value || 0) * 10000;
   const minS = parseFloat($('#minSold').value || 0);
+  const minG = parseFloat($('#minGold').value || 0) * 10000;
   const cat = $('#cat').value;
   if (cat && it.cat !== cat) return false;
   if ((it.mkt || 0) < minP) return false;
+  if (!salesReady()) return true;
   const x = m(it);
-  return !(minS > 0 && (x.perDay == null || x.perDay < minS));
+  if (minS > 0 && (x.perDay == null || x.perDay < minS)) return false;
+  return !(minG > 0 && (x.gold == null || x.gold < minG));
 }
 const hasSources = it => !!(state.curated[it.id] || state.wowhead[it.id]);
+const winLabel = () => (state.win === 24 ? '24h' : '7d');
 
 // ---------- columns
+const TIP = {
+  price: 'Market price now: average unit price of the cheapest 15% of units listed, taken as the median of the last 3 hourly snapshots.',
+  was: 'Same market price, as the median of the snapshots around that time.',
+  asp: 'Average price per unit of the listings we counted as bought in this window.',
+  perDay: 'Units bought per day on your AH (estimate; cancelled, reposted and expired listings are not counted).',
+  gold: 'Gold spent per day on this item = units bought × the price they were listed at.',
+  rate: 'Of listings that left the AH, the share that were bought rather than expired. Cancels/reposts are left out.',
+};
 const COLS = {
   name: { h: 'Item', v: it => it.name, f: it => whLink(it) + (hasSources(it) ? '<span class="tag">farm</span>' : ''), cls: 'name' },
   trend: { h: '7-day trend', v: it => it.ch7, f: it => sparkSvg(it.spark), cls: 'trend' },
-  price: { h: 'AH price', v: it => it.mkt, f: it => `<span class="g">${money(it.mkt)}</span>` },
+  price: { h: 'Price now', tip: TIP.price, v: it => it.mkt, f: it => `<span class="g">${money(it.mkt)}</span>` },
+  was: { h: () => (state.win === 24 ? '24h ago' : '7d ago'), tip: TIP.was, v: it => m(it).was, f: it => money(m(it).was) },
   ch: { h: 'Change', v: it => m(it).ch, f: it => `<span class="${cls(m(it).ch)}">${fpct(m(it).ch)}</span>` },
   ch24: { h: '24h', v: it => it.ch24, f: it => `<span class="${cls(it.ch24)}">${fpct(it.ch24)}</span>` },
   ch7: { h: '7d', v: it => it.ch7, f: it => `<span class="${cls(it.ch7)}">${fpct(it.ch7)}</span>` },
   listings: { h: 'Listed', v: it => it.listings, f: it => fnum(it.listings), cls: 'opt' },
-  avgSale: { h: 'Avg sale', v: it => it.tsm_sale, f: it => money(it.tsm_sale), cls: 'opt' },
-  perDay: { h: () => (useEstimates() ? 'Sold/day' : 'Region sold/day'), v: it => m(it).perDay, f: it => fnum(m(it).perDay, m(it).perDay < 10 ? 1 : 0) },
-  sold: { h: () => (useEstimates() ? 'Sold' : 'Region sold'), v: it => m(it).sold, f: it => fnum(m(it).sold, 0) },
-  gold: { h: () => (useEstimates() ? 'Gold moved' : (state.win === 24 ? 'Region gold/day' : 'Region gold/7d')), v: it => m(it).gold, f: it => `<span class="g">${goldShort(m(it).gold)}</span>` },
-  rate: { h: 'Sale rate', v: it => m(it).rate, f: it => (m(it).rate == null ? '–' : m(it).rate.toFixed(0) + '%'), cls: 'opt' },
+  avgSale: { h: 'Avg sold at', tip: TIP.asp, v: it => m(it).asp, f: it => money(m(it).asp), cls: 'opt' },
+  perDay: { h: 'Sold/day', tip: TIP.perDay, v: it => m(it).perDay, f: it => fnum(m(it).perDay, m(it).perDay < 10 ? 1 : 0) },
+  gold: { h: 'Gold/day', tip: TIP.gold, v: it => m(it).gold, f: it => `<span class="g">${goldShort(m(it).gold)}</span>` },
+  rate: { h: 'Sale rate', tip: TIP.rate, v: it => m(it).rate, f: it => (m(it).rate == null ? '–' : m(it).rate.toFixed(0) + '%'), cls: 'opt' },
 };
 const head = c => (typeof COLS[c].h === 'function' ? COLS[c].h() : COLS[c].h);
 function table(rows, cols, opts = {}) {
   if (!rows.length) return `<p class="muted">${opts.empty || 'Nothing matches the filters yet.'}</p>`;
-  const th = cols.map(c => `<th class="${COLS[c].cls || ''}${opts.sortable ? ' sortable' : ''}${opts.sortable && state.sortKey === c ? ' sorted' : ''}" data-k="${c}">${head(c)}${opts.sortable && state.sortKey === c ? (state.sortDir < 0 ? ' ▾' : ' ▴') : ''}</th>`).join('');
+  const th = cols.map(c => `<th class="${COLS[c].cls || ''}${opts.sortable ? ' sortable' : ''}${opts.sortable && state.sortKey === c ? ' sorted' : ''}" data-k="${c}"${COLS[c].tip ? ` title="${esc(COLS[c].tip)}"` : ''}>${head(c)}${COLS[c].tip ? ' <span class="i">ⓘ</span>' : ''}${opts.sortable && state.sortKey === c ? (state.sortDir < 0 ? ' ▾' : ' ▴') : ''}</th>`).join('');
   const body = rows.map(it => `<tr class="row" data-id="${it.id}">` + cols.map(c => `<td class="${COLS[c].cls || ''}">${COLS[c].f(it)}</td>`).join('') + '</tr>').join('');
   return `<table><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table>`;
 }
@@ -91,38 +100,41 @@ function topN(list, key, dir, n) {
 }
 
 // ---------- sections (full-width rows, top 10 with "show more")
+// Movers must be real: 3+ listings, a price both now and then, and sales in the window that happened
+// at the new level (gainers: avg sold price at or above the old price; losers: at or below it).
+const mover = it => it.mkt && (it.listings || 0) >= 3 && m(it).was && m(it).asp != null && (m(it).units || 0) >= 3;
 const SECTIONS = [
-  { id: 'gainers', title: 'Top gainers', win: true, movers: true, cols: ['name', 'trend', 'price', 'ch', 'perDay', 'gold'],
-    rows: (p, n) => topN(p.priced.filter(it => m(it).ch > 0), 'ch', -1, n) },
-  { id: 'losers', title: 'Top losers', win: true, movers: true, cols: ['name', 'trend', 'price', 'ch', 'perDay', 'gold'],
-    rows: (p, n) => topN(p.priced.filter(it => m(it).ch < 0), 'ch', 1, n) },
-  { id: 'volume', title: 'Most sold (quantity)', win: true, sales: true, cols: ['name', 'trend', 'price', 'avgSale', 'sold', 'perDay', 'rate'],
-    rows: (p, n) => topN(p.pool, 'sold', -1, n) },
-  { id: 'gold', title: 'Most gold moved', win: true, sales: true, cols: ['name', 'trend', 'price', 'avgSale', 'perDay', 'gold', 'rate'],
+  { id: 'gainers', title: 'Top gainers', win: true, note: 'Price up, and the units that sold in this window sold at or above the old price.',
+    cols: ['name', 'trend', 'was', 'price', 'ch', 'avgSale', 'perDay', 'gold'],
+    rows: (p, n) => topN(p.pool.filter(it => mover(it) && m(it).ch > 0 && m(it).asp >= m(it).was), 'ch', -1, n) },
+  { id: 'losers', title: 'Top losers', win: true, note: 'Price down, and the units that sold in this window sold at or below the old price.',
+    cols: ['name', 'trend', 'was', 'price', 'ch', 'avgSale', 'perDay', 'gold'],
+    rows: (p, n) => topN(p.pool.filter(it => mover(it) && m(it).ch < 0 && m(it).asp <= m(it).was), 'ch', 1, n) },
+  { id: 'volume', title: 'Most sold (units per day)', win: true, cols: ['name', 'trend', 'price', 'avgSale', 'perDay', 'gold', 'rate'],
+    rows: (p, n) => topN(p.pool, 'perDay', -1, n) },
+  { id: 'gold', title: 'Most gold per day', win: true, cols: ['name', 'trend', 'price', 'avgSale', 'perDay', 'gold', 'rate'],
     rows: (p, n) => topN(p.pool, 'gold', -1, n) },
-  { id: 'rate', title: 'Highest sale rate', cols: ['name', 'trend', 'price', 'rate', 'perDay', 'gold'],
-    rows: (p, n) => topN(p.pool.filter(it => (m(it).perDay || 0) >= Math.max(1, parseFloat($('#minSold').value || 0))), 'rate', -1, n) },
-  { id: 'pricey', title: 'High-priced items that sell', sales: true, cols: ['name', 'trend', 'price', 'avgSale', 'perDay', 'gold'],
-    rows: (p, n) => topN(p.pool.filter(it => (it.mkt || 0) >= 50000 && (m(it).perDay || 0) >= 0.3 && (!it.tsm_sale || it.mkt <= it.tsm_sale * 4)), 'price', -1, n) },
-  { id: 'farmable', title: 'Farmable items (with drop sources)', cols: ['name', 'trend', 'price', 'ch24', 'ch7', 'perDay', 'gold'],
+  { id: 'rate', title: 'Highest sale rate', win: true, note: 'Needs at least 10 units sold in the window.', cols: ['name', 'trend', 'price', 'avgSale', 'rate', 'perDay', 'gold'],
+    rows: (p, n) => topN(p.pool.filter(it => (m(it).units || 0) >= 10), 'rate', -1, n) },
+  { id: 'pricey', title: 'High-priced items that sell', win: true, note: '50g+ items with at least one unit bought in the window, ranked by what they actually sold for.',
+    cols: ['name', 'trend', 'price', 'avgSale', 'perDay', 'gold'],
+    rows: (p, n) => topN(p.pool.filter(it => (m(it).asp || 0) >= 500000 && (m(it).units || 0) >= 1), 'avgSale', -1, n) },
+  { id: 'farmable', title: 'Farmable items (with drop sources)', win: true, note: 'Items we have drop data for, ranked by gold per day.',
+    cols: ['name', 'trend', 'price', 'ch24', 'ch7', 'perDay', 'gold'],
     rows: (p, n) => topN(p.pool.filter(it => hasSources(it) && it.mkt), 'gold', -1, n) },
 ];
 function renderSections() {
-  const est = useEstimates();
   const pool = state.items.filter(passes);
-  const minGold = parseFloat($('#minGold').value || 0) * 10000;
-  const days = state.win === 24 ? 1 : 7;
-  const priced = pool.filter(it => it.mkt && (it.listings || 0) >= 2 && ((m(it).gold || 0) / days) >= minGold);
-  const ctx = { pool, priced };
-  const noCh = state.win === 24 && state.meta.hours_collected < 20
-    ? '24-hour changes appear after about a day of hourly snapshots. Switch to 7 days to compare against the TSM snapshots from Dec 8–13.' : null;
-  const salesNote = est ? '' : '<p class="note"><span class="tag tsm">TSM region</span> Sales are all US Forever houses combined; gold = region sold × region average sale. Switches to your AH\'s own numbers after a few hourly snapshots.</p>';
+  const ctx = { pool };
+  const ready = salesReady();
+  const hrs = state.win === 24 ? state.meta.sales_hours_24 : state.meta.sales_hours_7d;
+  const waiting = `Sales tracking restarted with the new counting rules ${state.meta.sales_since ? 'on ' + when(state.meta.sales_since) : 'with the next snapshot'}. Figures appear after ${state.meta.min_sales_hours} tracked hours (have ${hrs}).`;
   $('#sections').innerHTML = SECTIONS.map(sec => {
     const n = state.expanded.has(sec.id) ? 30 : 10;
-    const rows = sec.rows(ctx, n);
+    const rows = ready || sec.id === 'farmable' ? sec.rows(ctx, n) : [];
     const more = rows.length >= 10 ? `<button class="more" data-sec="${sec.id}">${state.expanded.has(sec.id) ? 'Show less' : 'Show more'}</button>` : '';
-    return `<section class="card" id="${sec.id}"><div class="sechead"><h2>${sec.title}${sec.win ? ` <span class="w">${state.win === 24 ? '(24h)' : '(7d)'}</span>` : ''}</h2>${more}</div>
-      ${sec.sales ? salesNote : ''}${table(rows, sec.cols, { empty: sec.movers && noCh ? noCh : undefined })}</section>`;
+    return `<section class="card" id="${sec.id}"><div class="sechead"><h2>${sec.title}${sec.win ? ` <span class="w">(${winLabel()})</span>` : ''}</h2>${more}</div>
+      ${sec.note ? `<p class="note">${sec.note}</p>` : ''}${table(rows, sec.cols, { empty: ready ? undefined : waiting })}</section>`;
   }).join('');
   renderAll();
 }
@@ -135,7 +147,7 @@ function renderAll() {
   });
   const per = 50, pages = Math.max(1, Math.ceil(rows.length / per));
   state.page = Math.min(state.page, pages - 1);
-  $('#all .tbl').innerHTML = table(rows.slice(state.page * per, state.page * per + per), ['name', 'trend', 'price', 'ch24', 'ch7', 'listings', 'perDay', 'gold', 'rate'], { sortable: true });
+  $('#all .tbl').innerHTML = table(rows.slice(state.page * per, state.page * per + per), ['name', 'trend', 'price', 'ch24', 'ch7', 'listings', 'avgSale', 'perDay', 'gold', 'rate'], { sortable: true });
   $('#page').textContent = `Page ${state.page + 1} of ${pages} · ${rows.length.toLocaleString()} items`;
   refreshTooltips();
 }
@@ -219,23 +231,22 @@ async function openItem(id) {
   history.replaceState(null, '', '#item=' + id);
   const hist = await loadShard(id);
   const cur = state.curated[id], wh = state.wowhead[id];
-  const est24 = state.meta.sales_hours_24 >= 6, est7 = state.meta.sales_hours_7d >= 24;
   $('#detail').innerHTML = `
     <div class="dhead"><h3 class="q${it.quality}">${esc(it.name)}</h3>
       <a href="https://www.wowhead.com/forever/item=${id}" target="_blank" rel="noopener">Wowhead ↗</a>
       <span class="muted">${esc(it.cat)}${it.ilvl ? ' · item level ' + it.ilvl : ''}</span></div>
     <div class="stats">
-      ${stat('AH price', `<span class="g">${money(it.mkt)}</span>`)}
+      ${stat('Price now', `<span class="g">${money(it.mkt)}</span>`)}
       ${stat('Lowest listing', money(it.min))}
       ${stat('Listings / quantity', `${fnum(it.listings)} / ${fnum(it.qty)}`)}
-      ${stat('Change 24h', `<span class="${cls(it.ch24)}">${fpct(it.ch24)}</span>`)}
-      ${stat('Change 7d', `<span class="${cls(it.ch7)}">${fpct(it.ch7)}</span>`)}
-      ${stat('Sold 24h (your AH, est.)', est24 ? fnum(it.sold24, 1) : 'collecting…')}
-      ${stat('Sold 7d (your AH, est.)', est7 ? fnum(it.sold7, 1) : 'collecting…')}
-      ${stat('Gold moved 7d (your AH)', est7 ? `<span class="g">${goldShort(it.gold7)}</span>` : 'collecting…')}
-      ${stat('Region sold/day (TSM)', fnum(it.tsm_spd, 1))}
-      ${stat('Region sale rate (TSM)', it.tsm_rate != null ? (it.tsm_rate / 10).toFixed(0) + '%' : '–')}
-      ${stat('Region avg sale (TSM)', money(it.tsm_sale))}
+      ${stat('24h ago → change', `${money(it.was24)} <span class="${cls(it.ch24)}">${fpct(it.ch24)}</span>`)}
+      ${stat('7d ago → change', `${money(it.was7)} <span class="${cls(it.ch7)}">${fpct(it.ch7)}</span>`)}
+      ${stat('Sold/day (24h · 7d)', `${fnum(it.spd24, 1)} · ${fnum(it.spd7, 1)}`)}
+      ${stat('Avg sold at (24h · 7d)', `${money(it.asp24)} · ${money(it.asp7)}`)}
+      ${stat('Gold/day (24h · 7d)', `<span class="g">${goldShort(it.gpd24)} · ${goldShort(it.gpd7)}</span>`)}
+      ${stat('Sale rate (7d)', it.rate7 == null ? '–' : it.rate7.toFixed(0) + '%')}
+      ${stat('Cancelled/reposted (7d)', fnum(it.cxl7, 0))}
+      ${stat('Region sold/day (TSM, Dec 13)', fnum(it.tsm_spd, 1))}
     </div>
     <div class="seg" id="range"><button data-r="h" class="on">Last 7 days (hourly)</button><button data-r="all">All history</button></div>
     <div class="chartbox"><canvas id="cPrice"></canvas></div>
@@ -306,8 +317,8 @@ async function init() {
   state.unavailable = src.unavailable || {};
   $('#status').textContent = `US PvP Horde · last snapshot ${when(sum.latest)} · ${sum.hours_collected} hourly snapshots · ${state.items.length.toLocaleString()} items`;
   const notes = [];
-  if (sum.sales_hours_24 < 6) notes.push('Sales estimates need a few hours of hourly snapshots. Until then, sold/day, gold moved and sale rate use TSM region figures (all US houses, as of Dec 13).');
-  if (sum.hours_collected < 30) notes.push('24-hour price changes fill in after about a day of collection; 7-day changes use TSM snapshots from Dec 8–13 until a week of hourly data exists.');
+  if (sum.sales_hours_7d < 7 * 24 - 12) notes.push(`7-day sales figures are per day, averaged over the ${sum.sales_hours_7d} hours tracked so far with the current counting rules.`);
+  if (sum.hours_collected < 7 * 24) notes.push('7-day price changes compare against TSM snapshots from Dec 8–13 until a full week of hourly data exists.');
   if (notes.length) { $('#notice').innerHTML = notes.map(esc).join('<br>'); $('#notice').classList.remove('hidden'); }
   renderSections();
   const h = location.hash.match(/item=(\d+)/);

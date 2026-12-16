@@ -88,3 +88,4 @@ tr.off td { opacity: .45; }
   .drops td.zone { min-width: 70px; max-width: 95px; }
   .drops .muted { font-size: 11px; }
 }
+th .i { font-size: 10px; opacity: .6; cursor: help; } th[title] { cursor: help; }
