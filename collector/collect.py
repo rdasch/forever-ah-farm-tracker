@@ -328,6 +328,9 @@ def main():
         json.dump(state, open(state_path, "w"))
         return
 
+    # keep the raw snapshot for a few days (uploaded as a workflow artifact) so sales rules can be replayed/checked
+    with gzip.open(os.path.join(a.state, "raw_last.json.gz"), "wt") as f:
+        json.dump({"ts": ts, "auctions": auctions}, f, separators=(",", ":"))
     cur = parse(auctions)
     rows = summarise(cur)
     prev_ts, prev = load_prev(a.state)

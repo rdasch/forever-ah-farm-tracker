@@ -66,6 +66,15 @@ jobs:
           path: state
           key: state-${{ github.run_id }}
 
+      - name: Keep raw snapshot (3 days, for checking the sales math)
+        if: steps.collect.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-${{ github.run_id }}
+          path: state/raw_last.json.gz
+          retention-days: 3
+          compression-level: 0
+
       - name: Build site
         if: steps.collect.outputs.changed == 'true' || github.event_name == 'push'
         run: python build/build_site.py --data data-branch --out _site
