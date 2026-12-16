@@ -21,7 +21,7 @@ SHARDS = 64
 DAY = 86400
 HOURLY = ["ts", "item", "n", "qty", "min", "mkt", "med", "sold", "sold_val", "exp", "cxl"]
 DAILY = ["day", "item", "n", "qty", "min", "mkt", "sold", "sold_val", "exp", "cxl", "hours"]   # hours = sales-tracked hours
-SALES_METHOD = 2      # only hours estimated with the current sales rules count toward sales figures
+SALES_METHOD = 3      # only hours estimated with the current sales rules count toward sales figures
 MIN_SALES_HOURS = 6   # need at least this many tracked hours in a window before showing per-day sales
 
 

@@ -32,9 +32,8 @@ TL = {"SHORT": 0, "MEDIUM": 1, "LONG": 2, "VERY_LONG": 3}
 MAX_GAP = 3 * 3600          # skip sale estimates across gaps longer than this
 NAME_LOOKUPS_PER_RUN = 250
 HOURLY_FIELDS = ["ts", "item", "n", "qty", "min", "mkt", "med", "sold", "sold_val", "exp", "cxl"]
-SALES_METHOD = 2            # 2 = cheapest-first + repost detection (see estimate_sales)
+SALES_METHOD = 3            # 3 = cheapest-first + repost detection on all markets + suffix-aware (see estimate_sales)
 CHEAPER_TOL = 1.10         # a vanished listing priced >10% above a still-listed copy was not bought
-THIN_MARKET = 15           # repost detection applies to items with at most this many listings
 
 
 def log(*a):
@@ -174,11 +173,10 @@ def fetch_snapshot(api, state):
 
 # ------------------------------------------------------------ summarising
 def variant(item):
-    """Random-suffix key, so "of the Eagle" and "of the Monkey" copies are compared separately."""
-    v = item.get("rand") or item.get("random_enchantment") or 0
-    if isinstance(v, dict):
-        v = v.get("id", 0)
-    return int(v) if isinstance(v, (int, float, str)) and str(v).lstrip("-").isdigit() else 0
+    """Random-suffix key, so "of the Eagle" and "of the Monkey" copies are compared separately.
+    Forever puts the suffix in bonus_lists (checked against live snapshots, Dec 16)."""
+    b = item.get("bonus_lists") or []
+    return hash(tuple(sorted(int(x) for x in b))) & 0x7FFFFFFF if b else 0
 
 
 def parse(auctions):
@@ -236,8 +234,9 @@ def estimate_sales(prev, cur, rows, prev_ts, ts):
     1. Expired: it had under 30 minutes left (half of it when it had 30 min - 2 h left).
     2. Cancelled - cheaper copy skipped: buyers take the cheapest copy, so if a copy of the same item
        (same random suffix) at least 10% cheaper is still listed, this one was pulled, not bought.
-    3. Cancelled - repost: on thin markets (<= 15 listings), if a new listing of the same item and stack
-       size appeared at a lower price, the seller pulled theirs to undercut/repost.
+    3. Cancelled - repost: if a new listing of the same item (and suffix) and stack size appeared at a lower
+       price, the seller pulled theirs to undercut/repost. Each new listing explains at most one vanished one.
+       On busy markets this can also swallow a few genuine sales, so sold figures lean slightly low.
     4. Otherwise it counts as bought. A commodity stack that shrank counts the missing units as bought.
     Gold moved = bought units x the price they were listed at.
     """
@@ -276,7 +275,7 @@ def estimate_sales(prev, cur, rows, prev_ts, ts):
             if unit and cheapest_left and unit > cheapest_left * CHEAPER_TOL:
                 cxl += q * buy_w
                 continue
-            if g["n"] <= THIN_MARKET and unit:
+            if unit:
                 hit = next((i for i, (nq, nu) in enumerate(new) if not used[i] and nq == q and nu and nu < unit), None)
                 if hit is not None:
                     used[hit] = True
