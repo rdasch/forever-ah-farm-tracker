@@ -1,0 +1,734 @@
+{
+ "snapshots": [
+  {
+   "ts": 1797215410,
+   "auctions": 324516,
+   "items": 7326,
+   "sales_estimated": false
+  },
+  {
+   "ts": 1797251387,
+   "auctions": 240085,
+   "items": 7306,
+   "sales_estimated": false
+  },
+  {
+   "ts": 1797258589,
+   "auctions": 223605,
+   "items": 7373,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797276591,
+   "auctions": 244127,
+   "items": 7175,
+   "sales_estimated": false
+  },
+  {
+   "ts": 1797312605,
+   "auctions": 321420,
+   "items": 7290,
+   "sales_estimated": false
+  },
+  {
+   "ts": 1797316196,
+   "auctions": 325369,
+   "items": 7348,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797319797,
+   "auctions": 315927,
+   "items": 7337,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797323391,
+   "auctions": 303474,
+   "items": 7315,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797326989,
+   "auctions": 286240,
+   "items": 7308,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797330589,
+   "auctions": 269440,
+   "items": 7295,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797334187,
+   "auctions": 251451,
+   "items": 7266,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797337787,
+   "auctions": 235385,
+   "items": 7269,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797341387,
+   "auctions": 224454,
+   "items": 7260,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797344986,
+   "auctions": 212741,
+   "items": 7259,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797352340,
+   "auctions": 198764,
+   "items": 7317,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797355941,
+   "auctions": 210156,
+   "items": 7353,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797359542,
+   "auctions": 223624,
+   "items": 7362,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797363144,
+   "auctions": 232307,
+   "items": 7367,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797366745,
+   "auctions": 239791,
+   "items": 7371,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797370346,
+   "auctions": 245961,
+   "items": 7372,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797373948,
+   "auctions": 255373,
+   "items": 7396,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797377549,
+   "auctions": 270796,
+   "items": 7406,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797381153,
+   "auctions": 283897,
+   "items": 7412,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797384757,
+   "auctions": 289394,
+   "items": 7386,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797388363,
+   "auctions": 302397,
+   "items": 7339,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797391964,
+   "auctions": 314990,
+   "items": 7339,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797395558,
+   "auctions": 321004,
+   "items": 7329,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797399156,
+   "auctions": 326554,
+   "items": 7332,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797402749,
+   "auctions": 314458,
+   "items": 7344,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797406346,
+   "auctions": 304185,
+   "items": 7333,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797409944,
+   "auctions": 291044,
+   "items": 7316,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797413542,
+   "auctions": 276148,
+   "items": 7301,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797417141,
+   "auctions": 259732,
+   "items": 7288,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797420741,
+   "auctions": 243632,
+   "items": 7286,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797424341,
+   "auctions": 229735,
+   "items": 7276,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797427941,
+   "auctions": 218232,
+   "items": 7267,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797431541,
+   "auctions": 214983,
+   "items": 7249,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797435142,
+   "auctions": 212331,
+   "items": 7289,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797438742,
+   "auctions": 217589,
+   "items": 7313,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797442343,
+   "auctions": 224815,
+   "items": 7316,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797445944,
+   "auctions": 230193,
+   "items": 7352,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797449544,
+   "auctions": 234366,
+   "items": 7352,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797453144,
+   "auctions": 237864,
+   "items": 7355,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797456744,
+   "auctions": 240968,
+   "items": 7368,
+   "sales_estimated": true
+  },
+  {
+   "ts": 1797460346,
+   "auctions": 250040,
+   "items": 7384,
+   "sales_estimated": true,
+   "sales_method": 2
+  },
+  {
+   "ts": 1797463950,
+   "auctions": 258922,
+   "items": 7375,
+   "sales_estimated": true,
+   "sales_method": 2
+  },
+  {
+   "ts": 1797467554,
+   "auctions": 263783,
+   "items": 7351,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797471157,
+   "auctions": 271941,
+   "items": 7353,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797474756,
+   "auctions": 282569,
+   "items": 7360,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797478358,
+   "auctions": 298064,
+   "items": 7366,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797481956,
+   "auctions": 307608,
+   "items": 7371,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797485557,
+   "auctions": 316075,
+   "items": 7374,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797489156,
+   "auctions": 315090,
+   "items": 7346,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797492746,
+   "auctions": 307144,
+   "items": 7358,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797496345,
+   "auctions": 292393,
+   "items": 7352,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797499942,
+   "auctions": 273730,
+   "items": 7339,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797503541,
+   "auctions": 257461,
+   "items": 7311,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797507141,
+   "auctions": 242362,
+   "items": 7300,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797510740,
+   "auctions": 227659,
+   "items": 7277,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797514340,
+   "auctions": 219010,
+   "items": 7252,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797517940,
+   "auctions": 210480,
+   "items": 7328,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797521540,
+   "auctions": 208798,
+   "items": 7350,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797525141,
+   "auctions": 213197,
+   "items": 7366,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797528742,
+   "auctions": 220762,
+   "items": 7374,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797532342,
+   "auctions": 225134,
+   "items": 7378,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797535943,
+   "auctions": 231513,
+   "items": 7366,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797539544,
+   "auctions": 238391,
+   "items": 7385,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797543144,
+   "auctions": 243478,
+   "items": 7398,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797546746,
+   "auctions": 255094,
+   "items": 7403,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797550346,
+   "auctions": 259408,
+   "items": 7383,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797553951,
+   "auctions": 262413,
+   "items": 7385,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797557557,
+   "auctions": 280637,
+   "items": 7380,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797561158,
+   "auctions": 288174,
+   "items": 7388,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797564758,
+   "auctions": 298986,
+   "items": 7389,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797568361,
+   "auctions": 312242,
+   "items": 7395,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797571960,
+   "auctions": 317021,
+   "items": 7388,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797575552,
+   "auctions": 317895,
+   "items": 7392,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797579146,
+   "auctions": 311486,
+   "items": 7389,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797582745,
+   "auctions": 297495,
+   "items": 7372,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797586343,
+   "auctions": 283656,
+   "items": 7355,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797589942,
+   "auctions": 265774,
+   "items": 7330,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797593541,
+   "auctions": 250450,
+   "items": 7317,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797597140,
+   "auctions": 233113,
+   "items": 7299,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797600741,
+   "auctions": 225237,
+   "items": 7303,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797604341,
+   "auctions": 220121,
+   "items": 7308,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797607941,
+   "auctions": 217284,
+   "items": 7307,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797611542,
+   "auctions": 222031,
+   "items": 7326,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797615142,
+   "auctions": 228245,
+   "items": 7326,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797618742,
+   "auctions": 237484,
+   "items": 7334,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797622341,
+   "auctions": 237161,
+   "items": 7290,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797625943,
+   "auctions": 248847,
+   "items": 7323,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797629545,
+   "auctions": 260553,
+   "items": 7315,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797633145,
+   "auctions": 263064,
+   "items": 7327,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797636746,
+   "auctions": 260932,
+   "items": 7338,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797640347,
+   "auctions": 262552,
+   "items": 7351,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797643948,
+   "auctions": 269317,
+   "items": 7364,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797647551,
+   "auctions": 272744,
+   "items": 7363,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797651150,
+   "auctions": 292763,
+   "items": 7377,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797654749,
+   "auctions": 301373,
+   "items": 7375,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797658349,
+   "auctions": 305550,
+   "items": 7370,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797661949,
+   "auctions": 307783,
+   "items": 7372,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797665547,
+   "auctions": 304747,
+   "items": 7374,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797669144,
+   "auctions": 292450,
+   "items": 7359,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797672742,
+   "auctions": 280876,
+   "items": 7345,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797676341,
+   "auctions": 264608,
+   "items": 7329,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797679941,
+   "auctions": 246143,
+   "items": 7313,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797683540,
+   "auctions": 227549,
+   "items": 7316,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797687140,
+   "auctions": 216977,
+   "items": 7297,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797690741,
+   "auctions": 213266,
+   "items": 7291,
+   "sales_estimated": true,
+   "sales_method": 3
+  },
+  {
+   "ts": 1797694341,
+   "auctions": 212973,
+   "items": 7312,
+   "sales_estimated": true,
+   "sales_method": 3
+  }
+ ],
+ "house": 113,
+ "region": "us",
+ "ruleset": 1,
+ "last_ts": 1797694341
+}
